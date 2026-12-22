@@ -1,0 +1,21 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = "Notifications";
+}
+<section class="profile-page notifications-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+
+    <div class="container profile-content">
+        <div class="section-heading mb-4">
+            <span class="hero-tag">STAY CONNECTED</span>
+            <h2>Your <span>Notifications</span></h2>
+            <p>Updates from the SkillSwap community.</p>
+        </div>
+
+        <div class="profile-card notifications-card mx-auto">
+            <div data-live-url="@Url.Action("List")" aria-live="polite">
+                <partial name="_NotificationList" model="Model" />
+            </div>
+        </div>
+    </div>
+</section>

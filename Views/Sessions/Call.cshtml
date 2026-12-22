@@ -1,0 +1,41 @@
+@model SessionItem
+@{
+    ViewData["Title"] = "Session call";
+}
+<section class="my-skills-page py-4 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container" id="callRoot" data-session-id="@Model.Session.SessionId">
+        <div class="text-center mb-3">
+            <span class="hero-tag">LIVE SESSION</span>
+            <h3 class="mb-0 text-white">@Model.Session.Topic</h3>
+            <div class="text-white-50">with @(Model.Other?.FullName ?? "your partner")</div>
+        </div>
+
+        <div class="call-stage">
+            <div class="call-tile call-remote">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <div class="call-label" id="remoteLabel">@(Model.Other?.FullName ?? "Partner")</div>
+                <div class="call-wait" id="callStatus">Starting...</div>
+            </div>
+            <div class="call-tile call-local">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div class="call-label">You</div>
+            </div>
+        </div>
+
+        <div class="call-controls">
+            <button type="button" id="btnMic" class="btn btn-light" title="Mute / unmute microphone"><i class="bi bi-mic-fill"></i></button>
+            <button type="button" id="btnCam" class="btn btn-light" title="Camera on / off"><i class="bi bi-camera-video-fill"></i></button>
+            <button type="button" id="btnEnd" class="btn btn-danger"><i class="bi bi-telephone-x-fill me-1"></i> End call</button>
+        </div>
+
+        <p class="text-center small text-white-50 mt-3">
+            Your browser will ask for camera and microphone access. The call goes directly between you and your partner.
+            Mark the session as completed on the Sessions page when you are done.
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/call.js" asp-append-version="true"></script>
+}

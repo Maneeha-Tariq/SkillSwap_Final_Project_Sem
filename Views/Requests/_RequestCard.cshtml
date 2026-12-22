@@ -1,0 +1,72 @@
+@model RequestItem
+@{
+    var incoming = ViewData["Incoming"] is true;
+    var r = Model.Request;
+    var badge = r.Status switch
+    {
+        RequestStatus.Accepted => "bg-success",
+        RequestStatus.Declined => "bg-danger",
+        RequestStatus.Cancelled => "bg-secondary",
+        _ => "bg-warning text-dark"
+    };
+}
+<div class="request-card">
+    <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+        <div>
+            <strong>@(incoming ? "From" : "To"):
+                @if (Model.OtherStudent != null)
+                {
+                    <a asp-controller="Students" asp-action="Details" asp-route-id="@Model.OtherStudent.Id">@Model.OtherStudent.FullName</a>
+                }
+                else
+                {
+                    <span>Student</span>
+                }
+            </strong>
+            <div class="small text-muted">
+                <time data-local datetime="@r.CreatedAt.ToString("yyyy-MM-ddTHH:mm:ss")Z">@r.CreatedAt.ToString("dd MMM yyyy, HH:mm") UTC</time>
+            </div>
+        </div>
+        <span class="badge @badge">@r.Status</span>
+    </div>
+    <p class="mt-2 mb-1">
+        <span class="skill-chip">Learn: @r.SkillTitle</span>
+        <span class="skill-chip learning">In return: @r.OfferedSkillTitle</span>
+    </p>
+    <p class="pre-line mb-2">@r.Message</p>
+
+    @if (Model.ContactEmail != null)
+    {
+        <p class="mb-0">
+            <i class="bi bi-envelope me-1"></i> Arrange your session:
+            <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>
+        </p>
+        <a asp-controller="Sessions" asp-action="Create" asp-route-requestId="@r.RequestId" class="btn btn-sm btn-main mt-2">
+            <i class="bi bi-calendar-plus me-1"></i> Plan a session
+        </a>
+    }
+
+    @if (r.Status == RequestStatus.Pending)
+    {
+        <div class="d-flex gap-2">
+            @if (incoming)
+            {
+                <form asp-controller="Requests" asp-action="Respond" asp-route-id="@r.RequestId" method="post">
+                    <input type="hidden" name="accept" value="true" />
+                    <button class="btn btn-sm btn-main" type="submit">Accept</button>
+                </form>
+                <form asp-controller="Requests" asp-action="Respond" asp-route-id="@r.RequestId" method="post">
+                    <input type="hidden" name="accept" value="false" />
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Decline</button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="Requests" asp-action="Cancel" asp-route-id="@r.RequestId" method="post"
+                      data-confirm="Cancel this request?">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Cancel request</button>
+                </form>
+            }
+        </div>
+    }
+</div>

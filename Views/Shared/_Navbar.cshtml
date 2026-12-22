@@ -1,0 +1,143 @@
+
+<nav class="navbar navbar-expand-xl sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <span class="brand-mark">S</span> <span class="brand-text">Skill<span>Swap</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-controller="Skill" asp-action="Index">Explore Skills</a>
+                </li>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Matches" asp-action="Index">My Matches</a>
+                    </li>
+                    @if (User.IsInRole(AppRoles.Admin))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link nav-admin" asp-area="" asp-controller="Admin" asp-action="Index"><i class="bi bi-shield-check me-1"></i>Admin</a>
+                        </li>
+                    }
+                }
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/#how-it-works">How It Works</a>
+                </li>
+            </ul>
+
+            <div id="navActions" class="d-flex gap-2 align-items-center">
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-signup" asp-area="" asp-controller="Skill" asp-action="Create">
+                        + Post Skill
+                    </a>
+
+                    <a class="btn btn-login notification-bell" asp-area="" asp-controller="Notifications" asp-action="Index"
+                       aria-label="Notifications" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        @await Component.InvokeAsync("UnreadNotifications")
+                    </a>
+
+                    <div class="dropdown">
+                        <button class="btn btn-login dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            My Account
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                            <li>
+                                <span class="dropdown-item-text small text-muted">
+                                    @User.Identity.Name
+                                </span>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-area="" asp-controller="Skill"
+                                   asp-action="MySkills">
+                                    <i class="bi bi-collection me-2"></i>
+                                    My Skills
+                                    @await Component.InvokeAsync("SkillCount")
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Skill" asp-action="LearningPlan">
+                                    <i class="bi bi-journal-check me-2"></i>
+                                    My Learning Plan
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Requests" asp-action="Index">
+                                    <i class="bi bi-arrow-left-right me-2"></i>
+                                    Exchange Requests
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Sessions" asp-action="Index">
+                                    <i class="bi bi-calendar-event me-2"></i>
+                                    My Sessions
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Notifications" asp-action="Index">
+                                    <i class="bi bi-bell me-2"></i>
+                                    Notifications
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-area="" asp-controller="Home"
+                                   asp-action="Profile">
+                                    <i class="bi bi-person me-2"></i>
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <li>
+                                <form asp-area="Identity"
+                                      asp-page="/Account/Logout"
+                                      method="post">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-login"
+                       asp-area="Identity"
+                       asp-page="/Account/Login">Login</a>
+
+                    <a class="btn btn-signup"
+                       asp-area="Identity"
+                       asp-page="/Account/Register">Sign Up</a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+</nav>

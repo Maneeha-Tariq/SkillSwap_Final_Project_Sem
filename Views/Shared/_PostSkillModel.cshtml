@@ -1,0 +1,20 @@
+<div class="modal fade" id="postSkillModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Post a Skill</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Skill" asp-action="Create" method="post">
+                <div class="modal-body">
+                    <p class="small text-secondary">Offer what you know or request a skill you want to master.</p>
+                    <partial name="_SkillFields" model="new SkillFormModel()" />
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-main">Publish Skill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

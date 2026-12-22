@@ -1,0 +1,120 @@
+@model MatchesViewModel
+@{
+    ViewData["Title"] = "My Matches";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container request-list">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">RULE-BASED MATCHING</span>
+            <h2>My <span>Matches</span></h2>
+            <p>Students who teach what you want to learn, best match first.</p>
+        </div>
+
+        <details class="request-card">
+            <summary class="fw-bold">How is the match score calculated?</summary>
+            <ul class="mt-3 mb-0">
+                <li>Similar skill title: @MatchingService.TitlePoints points, or same category: @MatchingService.CategoryPoints points</li>
+                <li>Their level meets the level you want: @MatchingService.LevelPoints points</li>
+                <li>They also want to learn something you teach: @MatchingService.MutualPoints points</li>
+                <li>Shared free time: @MatchingService.PointsPerSlot points per slot, up to @MatchingService.MaxTimePoints points</li>
+            </ul>
+        </details>
+
+        @if (Model.WantedCount == 0)
+        {
+            <div class="empty-skills">
+                <h5>Tell us what you want to learn</h5>
+                <p>Matches are based on your "I want to Learn" skills.</p>
+                <a asp-controller="Skill" asp-action="Create" asp-route-type="Learn" class="btn btn-main">Add a skill to learn</a>
+            </div>
+        }
+        else
+        {
+            if (!Model.HasAvailability)
+            {
+                <div class="alert alert-info">
+                    <a asp-controller="Home" asp-action="Profile" class="alert-link">Add your availability</a>
+                    to find partners who are free when you are.
+                </div>
+            }
+            if (Model.OfferedCount == 0)
+            {
+                <div class="alert alert-info">
+                    <a asp-controller="Skill" asp-action="Create" class="alert-link">Add a skill you can teach</a>
+                    to get mutual matches and send exchange requests.
+                </div>
+            }
+            if (Model.Matches.Count == 0)
+            {
+                <div class="empty-skills">
+                    <h5>No matches yet</h5>
+                    <p>No other student teaches your learning skills yet. Check back later or browse all skills.</p>
+                    <a asp-controller="Skill" asp-action="Index" class="btn btn-main">Explore Skills</a>
+                </div>
+            }
+        }
+
+        @foreach (var match in Model.Matches)
+        {
+            var offered = match.Best.Offered;
+            <article class="request-card match-card">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <h5 class="mb-1">
+                            <a asp-controller="Students" asp-action="Details" asp-route-id="@match.Student.Id">@match.Student.FullName</a>
+                        </h5>
+                        <div class="small text-muted">@match.Student.Department</div>
+                    </div>
+                    <span class="match-score">@match.Score% match</span>
+                </div>
+                <div class="progress my-3" role="progressbar" aria-label="Match score" aria-valuenow="@match.Score" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: @match.Score%"></div>
+                </div>
+                <ul class="match-reasons">
+                    <li>
+                        ✅ Teaches <strong>@offered.Title</strong> (@offered.Level), which
+                        @(match.Best.SubjectPoints == MatchingService.TitlePoints ? "matches" : "is in the same category as")
+                        your wish <strong>@match.Best.Wanted.Title</strong>
+                    </li>
+                    <li>
+                        @(match.Best.LevelOk ? "✅ Level meets" : "⚠️ Level is below")
+                        what you want (@match.Best.Wanted.Level)
+                    </li>
+                    @if (match.Mutual != null)
+                    {
+                        <li>🔁 Mutual swap: wants <strong>@match.Mutual.Wanted.Title</strong>, and you teach <strong>@match.Mutual.Offered.Title</strong></li>
+                    }
+                    else
+                    {
+                        <li>➖ No mutual swap found yet</li>
+                    }
+                    <li>
+                        @if (match.SharedSlots.Count > 0)
+                        {
+                            <text>🕒 Both free: @string.Join(", ", match.SharedSlots)</text>
+                        }
+                        else
+                        {
+                            <text>➖ No shared time slot listed</text>
+                        }
+                    </li>
+                </ul>
+                @if (match.OtherSkills.Count > 0)
+                {
+                    <p class="small mb-2">
+                        Also relevant:
+                        @foreach (var skill in match.OtherSkills)
+                        {
+                            <a class="skill-chip" asp-controller="Skill" asp-action="Details" asp-route-id="@skill.SkillId">@skill.Title</a>
+                        }
+                    </p>
+                }
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a class="btn btn-sm btn-main" asp-controller="Requests" asp-action="Create" asp-route-skillId="@offered.SkillId">Request Exchange</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Skill" asp-action="Details" asp-route-id="@offered.SkillId">View skill</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

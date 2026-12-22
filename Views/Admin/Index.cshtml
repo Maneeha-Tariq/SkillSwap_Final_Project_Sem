@@ -1,0 +1,45 @@
+@model AdminStats
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var tiles = new (string Label, string Value, string Icon)[]
+    {
+        ("Users", Model.Users.ToString(), "bi-people"),
+        ("Administrators", Model.Admins.ToString(), "bi-shield-check"),
+        ("Skill listings", Model.Skills.ToString(), "bi-collection"),
+        ("Teach / Learn", $"{Model.TeachListings} / {Model.LearnListings}", "bi-arrow-left-right"),
+        ("Requests", Model.Requests.ToString(), "bi-envelope"),
+        ("Pending / Accepted", $"{Model.PendingRequests} / {Model.AcceptedRequests}", "bi-hourglass-split"),
+        ("Sessions", Model.Sessions.ToString(), "bi-calendar-event"),
+        ("Completed sessions", Model.CompletedSessions.ToString(), "bi-check2-circle"),
+        ("Ratings", Model.Ratings.ToString(), "bi-star"),
+        ("Average rating", Model.Ratings == 0 ? "-" : Model.AverageRating.ToString("0.0") + " / 5", "bi-star-half")
+    };
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">ADMINISTRATION</span>
+            <h2>Admin <span>Dashboard</span></h2>
+            <p>Manage users, listings and feedback.</p>
+        </div>
+        <partial name="_AdminNav" />
+
+        <div class="row g-3">
+            @foreach (var t in tiles)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="admin-tile">
+                        <i class="bi @t.Icon"></i>
+                        <div class="admin-tile-value">@t.Value</div>
+                        <div class="small text-muted">@t.Label</div>
+                    </div>
+                </div>
+            }
+        </div>
+        <p class="small text-muted mt-3 text-center">
+            Figures are cached for one minute. Generated
+            <time data-local datetime="@Model.GeneratedAt.ToString("yyyy-MM-ddTHH:mm:ss")Z">@Model.GeneratedAt.ToString("HH:mm") UTC</time>.
+        </p>
+    </div>
+</section>

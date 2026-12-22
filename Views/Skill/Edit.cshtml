@@ -1,0 +1,27 @@
+@model SkillFormModel
+@{
+    ViewData["Title"] = "Edit Skill";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">UPDATE YOUR LISTING</span>
+            <h2>Edit <span>Skill</span></h2>
+            <p>Make changes to the skill you have shared.</p>
+        </div>
+        <div class="edit-skill-card mx-auto">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="SkillId" />
+                <partial name="_SkillFields" model="Model" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-main"><i class="bi bi-check-lg me-1"></i> Save Changes</button>
+                    <a asp-action="MySkills" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,22 @@
+@page
+@model ResendEmailConfirmationModel
+@{
+    ViewData["Title"] = "Resend confirmation";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="edit-skill-card mx-auto">
+            <h2>Resend confirmation email</h2>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-main">Send link</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,18 @@
+@model RequestsViewModel
+@{
+    ViewData["Title"] = "Exchange Requests";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container request-list">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">SKILL SWAPS</span>
+            <h2>Exchange <span>Requests</span></h2>
+            <p>Track the requests you have received and sent.</p>
+        </div>
+
+        <div data-live-url="@Url.Action("Lists")">
+            <partial name="_RequestLists" model="Model" />
+        </div>
+    </div>
+</section>

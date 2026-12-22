@@ -1,0 +1,21 @@
+@{
+    var skills = new[] { "Web Development", "Graphic Design", "Video Editing", "Public Speaking", "Python", "UI/UX", "Languages", "Excel", "Photography", "Data Science", "Digital Marketing", "Writing" };
+}
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        @for (var round = 0; round < 2; round++) { foreach (var s in skills) { <span>@s</span> } }
+    </div>
+</div>
+
+<section class="gallery">
+    <div class="container">
+        <h2 class="section-heading text-center">Learning Moments on Campus</h2>
+        <p class="section-subtitle text-center mb-5">Real students, real skills, shared for free.</p>
+        <div class="gallery-grid">
+            <figure><img loading="lazy" onerror="this.closest('figure').style.display='none'" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="Students studying together"><figcaption>Study Together<small>Peer learning circles</small></figcaption></figure>
+            <figure><img loading="lazy" onerror="this.closest('figure').style.display='none'" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Coding on a laptop"><figcaption>Code &amp; Build<small>Programming swaps</small></figcaption></figure>
+            <figure><img loading="lazy" onerror="this.closest('figure').style.display='none'" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Creative design work"><figcaption>Create &amp; Design<small>Art and graphics</small></figcaption></figure>
+            <figure><img loading="lazy" onerror="this.closest('figure').style.display='none'" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80" alt="Team meeting"><figcaption>Speak &amp; Share<small>Communication skills</small></figcaption></figure>
+        </div>
+    </div>
+</section>

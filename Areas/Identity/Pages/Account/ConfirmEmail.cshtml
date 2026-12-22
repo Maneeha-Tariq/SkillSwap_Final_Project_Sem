@@ -1,0 +1,24 @@
+@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "Confirm email";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="edit-skill-card mx-auto text-center">
+            @if (Model.Success)
+            {
+                <h1><i class="bi bi-check-circle text-success"></i> Email confirmed</h1>
+                <p>Thank you! Your account is ready.</p>
+                <a asp-page="./Login" class="btn btn-main">Log in</a>
+            }
+            else
+            {
+                <h1><i class="bi bi-x-circle text-danger"></i> Link not valid</h1>
+                <p>This confirmation link is invalid or has expired. Request a new one below.</p>
+                <a asp-page="./ResendEmailConfirmation" class="btn btn-main">Send a new link</a>
+            }
+        </div>
+    </div>
+</section>

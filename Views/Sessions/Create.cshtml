@@ -1,0 +1,57 @@
+@model SessionCreateViewModel
+@{
+    ViewData["Title"] = "Plan a Session";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="edit-skill-card mx-auto">
+            <h2 class="mb-1">Plan a session</h2>
+            <p class="text-muted">Exchange: <strong>@Model.Request.SkillTitle</strong> with @(Model.Other?.FullName ?? "a student").
+               They will be asked to confirm the time.</p>
+
+            <form asp-action="Create" method="post" id="sessionForm" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" name="Form.RequestId" value="@Model.Form.RequestId" />
+                <input type="hidden" name="Form.TimezoneOffset" id="tzOffset" value="0" />
+
+                <div class="mb-3">
+                    <label asp-for="Form.Topic" class="form-label"></label>
+                    <input asp-for="Form.Topic" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Form.Topic" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Form.When" class="form-label"></label>
+                    <input asp-for="Form.When" type="datetime-local" class="form-control" value="@(Model.Form.When?.ToString("yyyy-MM-ddTHH:mm"))" />
+                    <span asp-validation-for="Form.When" class="text-danger"></span>
+                    <div class="form-text">Use your own time zone; it is converted automatically.</div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Form.DurationMinutes" class="form-label"></label>
+                    <input asp-for="Form.DurationMinutes" type="number" class="form-control" min="@SessionRules.MinDuration" max="@SessionRules.MaxDuration" />
+                    <span asp-validation-for="Form.DurationMinutes" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Form.MeetingLink" class="form-label"></label>
+                    <input asp-for="Form.MeetingLink" class="form-control" maxlength="300" placeholder="https://meet.google.com/..." />
+                    <span asp-validation-for="Form.MeetingLink" class="text-danger"></span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-main" type="submit">Propose session</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // The server stores UTC, so tell it how far the chosen local time is from UTC.
+        document.getElementById("sessionForm").addEventListener("submit", function () {
+            var value = document.getElementById("Form_When").value;
+            var date = value ? new Date(value) : new Date();
+            document.getElementById("tzOffset").value = date.getTimezoneOffset();
+        });
+    </script>
+}

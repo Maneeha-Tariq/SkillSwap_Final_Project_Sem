@@ -1,0 +1,60 @@
+@model List<StudentProfileViewModel>
+<section class="students-section section-pad" id="students">
+    <div class="container">
+        <div class="mb-4">
+            <h2 class="section-title">Meet Our Skilled Students</h2>
+            <p class="section-subtitle">Connect with talented peers and request a skill exchange.</p>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <div class="no-results">
+                <h3>No student listings yet</h3>
+                <p>Be the first to share a skill with the community.</p>
+                <a asp-controller="Skill" asp-action="Create" class="btn btn-main">Offer a Skill</a>
+            </div>
+        }
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="student-card">
+                        @{
+                            var parts = (item.Student.FullName ?? "?").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                            var initials = parts.Length > 1 ? $"{parts[0][0]}{parts[^1][0]}" : parts[0][..1];
+                        }
+                        <div>
+                            <div class="student-person mb-3">
+                                <div class="student-avatar">@initials.ToUpper()</div>
+                                <div>
+                                    <h3 class="student-name">@item.Student.FullName</h3>
+                                    <div class="student-role">@(item.Student.Department ?? "SkillSwap Student")</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.Student.University))
+                                    {
+                                        <div class="student-location"><i class="bi bi-mortarboard-fill"></i> @item.Student.University</div>
+                                    }
+                                    @if (item.Student.Semester != null)
+                                    {
+                                        <span class="student-sem">Semester @item.Student.Semester</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="skill-panel teach">
+                                <div class="skill-label"><i class="bi bi-lightning-charge-fill"></i> Skills I teach</div>
+                                @if (item.Teaches.Count == 0) { <div class="skill-empty">No skills listed yet</div> }
+                                @foreach (var skill in item.Teaches) { <span class="skill-chip">@skill.Title</span> }
+                            </div>
+                            <div class="skill-panel learn">
+                                <div class="skill-label"><i class="bi bi-bookmark-fill"></i> Interested in learning</div>
+                                @if (item.WantsToLearn.Count == 0) { <div class="skill-empty">Open to new skills</div> }
+                                @foreach (var skill in item.WantsToLearn) { <span class="skill-chip learning">@skill.Title</span> }
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <a class="btn btn-main btn-sm w-100 view-profile" asp-controller="Students" asp-action="Details" asp-route-id="@item.Student.Id">View Profile <i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

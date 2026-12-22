@@ -1,0 +1,46 @@
+@model SkillDetailsViewModel
+@{
+    ViewData["Title"] = "Skill Details";
+    var skill = Model.Skill;
+    var teaches = skill.ListingType == SkillOptions.Teach;
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">@(teaches ? "OFFERED SKILL" : "LEARNING WISH")</span>
+            <h2>@skill.Title</h2>
+            <p>@skill.Category · @skill.Level</p>
+        </div>
+        <div class="edit-skill-card mx-auto">
+            <p class="pre-line">@skill.Description</p>
+
+            @if (Model.Student != null)
+            {
+                <p>
+                    <i class="bi bi-person-circle me-1"></i>
+                    <a asp-controller="Students" asp-action="Details" asp-route-id="@Model.Student.Id">@Model.Student.FullName</a>
+                    @if (!string.IsNullOrWhiteSpace(Model.Student.Department))
+                    {
+                        <span class="text-muted"> · @Model.Student.Department</span>
+                    }
+                </p>
+            }
+
+            <div class="d-flex gap-2 flex-wrap">
+                @if (Model.IsOwner)
+                {
+                    <a class="btn btn-main" asp-action="Edit" asp-route-id="@skill.SkillId">Edit my listing</a>
+                }
+                else if (teaches && User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-main" asp-controller="Requests" asp-action="Create" asp-route-skillId="@skill.SkillId">Request Exchange</a>
+                }
+                <div>
+                    <partial name="_PlanButton" model="new PlanButton(skill.SkillId, Model.InLearningPlan)" />
+                </div>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to Explore</a>
+            </div>
+        </div>
+    </div>
+</section>

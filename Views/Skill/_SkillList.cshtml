@@ -1,0 +1,49 @@
+@model List<SkillCard>
+
+@if (Model.Count == 0)
+{
+    <div class="no-results">
+        <h3>No matching skills found</h3>
+        <p class="mb-0">Try a different search term or filter.</p>
+    </div>
+}
+
+<div class="row g-4">
+    @foreach (var card in Model)
+    {
+        var skill = card.Skill;
+        <div class="col-md-6 col-lg-4">
+            <div class="explore-card d-flex flex-column">
+                <div class="explore-card-top">
+                    <div class="explore-icon">@SkillOptions.Icon(skill.Category)</div>
+                    <span class="explore-category">@skill.Category</span>
+                </div>
+
+                <h3>@skill.Title</h3>
+                <div class="mb-2">
+                    <span class="skill-chip">@skill.Level</span>
+                    <span class="skill-chip @(skill.ListingType == SkillOptions.Learn ? "learning" : "")">
+                        @(skill.ListingType == SkillOptions.Learn ? "Wants to learn" : "Teaches")
+                    </span>
+                </div>
+                <p class="clamp-3">@skill.Description</p>
+
+                <div class="mt-auto">
+                    <partial name="_PlanButton" model="new PlanButton(skill.SkillId, card.InLearningPlan)" />
+                </div>
+
+                <div class="explore-card-footer">
+                    @if (card.Student != null)
+                    {
+                        <a class="explore-student" asp-controller="Students" asp-action="Details" asp-route-id="@card.Student.Id">@card.Student.FullName</a>
+                    }
+                    else
+                    {
+                        <span>SkillSwap Community</span>
+                    }
+                    <a asp-controller="Skill" asp-action="Details" asp-route-id="@skill.SkillId" class="explore-view-link">View Details →</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

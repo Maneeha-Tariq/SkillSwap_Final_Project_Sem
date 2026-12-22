@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SkillSwap_Second_delieverable</RootNamespace>
+    <StartupObject>SkillSwap_Second_delieverable.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.*" />
+      </ItemGroup>
+
+  <!-- The unit-test project lives in a sub-folder; keep its files out of the web project. -->
+  <ItemGroup>
+    <Compile Remove="SkillSwap.Tests\**" />
+    <Content Remove="SkillSwap.Tests\**" />
+    <EmbeddedResource Remove="SkillSwap.Tests\**" />
+    <None Remove="SkillSwap.Tests\**" />
+    <Compile Remove="SkillSwap_D3_Submission\**" />
+    <Content Remove="SkillSwap_D3_Submission\**" />
+    <EmbeddedResource Remove="SkillSwap_D3_Submission\**" />
+    <None Remove="SkillSwap_D3_Submission\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Database\SkillSwap_Schema.sql" LogicalName="SkillSwap.Schema.sql" />
+  </ItemGroup>
+
+</Project>

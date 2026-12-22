@@ -1,0 +1,121 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+    var info = new[]
+    {
+        (Icon: "bi-person", Label: "Full Name", Value: Model.Form.FullName),
+        (Icon: "bi-at", Label: "Username", Value: Model.Username),
+        (Icon: "bi-envelope", Label: "Email Address", Value: Model.Email),
+        (Icon: "bi-building", Label: "University", Value: Model.Form.University),
+        (Icon: "bi-mortarboard", Label: "Department", Value: Model.Form.Department),
+        (Icon: "bi-calendar3", Label: "Semester", Value: Model.Form.Semester?.ToString()),
+        (Icon: "bi-chat-quote", Label: "Introduction", Value: Model.Form.Bio),
+        (Icon: "bi-clock", Label: "Availability", Value: string.Join(", ", Model.Form.Availability))
+    };
+}
+
+<section class="profile-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+
+    <div class="container profile-content">
+        <div class="section-heading mb-4">
+            <span class="hero-tag">YOUR ACCOUNT</span>
+            <h2>My <span>Profile</span></h2>
+            <p>Manage your SkillSwap account information.</p>
+        </div>
+
+        <div class="profile-card mx-auto">
+            <div class="profile-header">
+                <div class="profile-avatar"><i class="bi bi-person-fill"></i></div>
+                <h3>@Model.Form.FullName</h3>
+                <p>@Model.Email</p>
+                <span class="profile-status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Teaching @Model.TeachCount · Learning @Model.LearnCount
+                </span>
+            </div>
+
+            <div class="profile-details">
+                <h5>Personal Information</h5>
+
+                <button type="button" class="btn btn-main btn-sm" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                    <i class="bi bi-pencil"></i> Edit Profile
+                </button>
+
+                @foreach (var row in info)
+                {
+                    <div class="profile-info-row">
+                        <div class="profile-info-icon"><i class="bi @row.Icon"></i></div>
+                        <div>
+                            <small>@row.Label</small>
+                            <p>@(string.IsNullOrWhiteSpace(row.Value) ? "Not added yet" : row.Value)</p>
+                        </div>
+                    </div>
+                }
+
+                <a asp-controller="Skill" asp-action="MySkills" class="btn btn-main w-100 mt-3">
+                    Manage My Skills
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="editProfileModal" tabindex="-1" data-show-on-load="@(!ViewData.ModelState.IsValid)">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="Home" asp-action="UpdateProfile" method="post">
+                    <div asp-validation-summary="All" class="text-danger small"></div>
+                    <div class="mb-3">
+                        <label asp-for="Form.FullName" class="form-label"></label>
+                        <input asp-for="Form.FullName" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.University" class="form-label"></label>
+                        <input asp-for="Form.University" class="form-control" placeholder="e.g. University of the Punjab" />
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-8">
+                            <label asp-for="Form.Department" class="form-label"></label>
+                            <input asp-for="Form.Department" class="form-control" placeholder="e.g. Software Engineering" />
+                        </div>
+                        <div class="col-4">
+                            <label asp-for="Form.Semester" class="form-label"></label>
+                            <input asp-for="Form.Semester" class="form-control" min="1" max="12" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.Bio" class="form-label"></label>
+                        <textarea asp-for="Form.Bio" class="form-control" rows="3" maxlength="500"></textarea>
+                    </div>
+                    <fieldset class="mb-3">
+                        <legend class="form-label fs-6">When are you usually free?</legend>
+                        <div class="row g-2">
+                            @foreach (var slot in SkillOptions.TimeSlots)
+                            {
+                                var id = "slot-" + slot.Replace(' ', '-');
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="Form.Availability" value="@slot" id="@id"
+                                               checked="@Model.Form.Availability.Contains(slot)" />
+                                        <label class="form-check-label small" for="@id">@slot</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </fieldset>
+                    <button type="submit" class="btn btn-main w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

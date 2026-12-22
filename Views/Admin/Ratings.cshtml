@@ -1,0 +1,38 @@
+@model List<AdminRatingRow>
+@{
+    ViewData["Title"] = "Manage Ratings";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">ADMINISTRATION</span>
+            <h2>Manage <span>Ratings</span></h2>
+            <p>Remove feedback that is abusive or unfair.</p>
+        </div>
+        <partial name="_AdminNav" />
+
+        <div class="request-card table-responsive">
+            <table class="table align-middle mb-0 admin-table">
+                <thead><tr><th>From</th><th>About</th><th>Stars</th><th>Comment</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@row.RaterName</td>
+                        <td>@row.RateeName</td>
+                        <td>@row.Rating.Stars / 5</td>
+                        <td class="pre-line">@row.Rating.Comment</td>
+                        <td class="text-end">
+                            <form asp-action="DeleteRating" asp-route-id="@row.Rating.RatingId" method="post" data-confirm="Remove this rating?">
+                                <button class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0) { <tr><td colspan="5" class="text-muted">No ratings yet.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

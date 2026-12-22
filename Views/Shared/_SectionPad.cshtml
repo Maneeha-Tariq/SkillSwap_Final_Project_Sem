@@ -1,0 +1,43 @@
+@{
+    var popular = new[]
+    {
+        (Name: "Programming", Tint: "tint-purple", Text: "Learn C++, Python, Data Structures and more."),
+        (Name: "Graphic Design", Tint: "tint-green", Text: "Master Figma, Photoshop, Illustrator and Branding."),
+        (Name: "Digital Marketing", Tint: "tint-amber", Text: "Social media management, SEO, content writing & analytics."),
+        (Name: "Languages", Tint: "tint-blue", Text: "Practice conversational Spanish, French, German, or English.")
+    };
+}
+<section class="section-pad" id="explore">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Explore Popular Skills</h2>
+            <p>Browse through top peer-taught disciplines and filter by category.</p>
+        </div>
+        <div class="category-filters">
+            <a class="filter-pill active" asp-controller="Skill" asp-action="Index">✨ All Skills</a>
+            @foreach (var category in SkillOptions.Categories)
+            {
+                <a class="filter-pill" asp-controller="Skill" asp-action="Index" asp-route-category="@category">
+                    @SkillOptions.Icon(category) @category
+                </a>
+            }
+        </div>
+        <div class="row g-4">
+            @foreach (var item in popular)
+            {
+                <div class="col-sm-6 col-lg-3">
+                    <a class="category-card d-block @item.Tint" asp-controller="Skill" asp-action="Index" asp-route-category="@item.Name">
+                        <div class="category-icon">@SkillOptions.Icon(item.Name)</div>
+                        <h3>@item.Name</h3>
+                        <p>@item.Text</p>
+                        <span>Explore Tutors ›</span>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <a asp-controller="Skill" asp-action="Index" class="btn btn-main">View All Skills →</a>
+        </div>
+    </div>
+</section>

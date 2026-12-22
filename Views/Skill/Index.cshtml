@@ -1,0 +1,75 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model ExploreViewModel
+@{
+    ViewData["Title"] = "Explore Skills";
+    var f = Model.Filter;
+}
+
+<section class="explore-section animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="section-heading">
+            <span class="hero-tag">DISCOVER & LEARN</span>
+            <h2>Explore <span>Skills</span></h2>
+            <p>Discover new skills and connect with talented students.</p>
+        </div>
+
+        <form id="skillSearchForm" asp-action="Index" method="get" data-search-url="@Url.Action("Search")">
+            <div class="explore-search">
+                <span>⌕</span>
+                <input type="search" name="searchTerm" value="@f.SearchTerm" placeholder="Search for a skill..." aria-label="Search for a skill" />
+                <button type="submit" class="btn btn-main">Search</button>
+            </div>
+
+            <div class="row g-2 explore-filters">
+                <div class="col-6 col-md-3">
+                    <select name="category" class="form-select" aria-label="Category">
+                        <option value="">All categories</option>
+                        @foreach (var c in SkillOptions.Categories)
+                        {
+                            <option value="@c" selected="@(f.Category == c)">@c</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="level" class="form-select" aria-label="Level">
+                        <option value="">All levels</option>
+                        @foreach (var l in SkillOptions.Levels)
+                        {
+                            <option value="@l" selected="@(f.Level == l)">@l</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="department" class="form-select" aria-label="Department">
+                        <option value="">All departments</option>
+                        @foreach (var d in Model.Departments)
+                        {
+                            <option value="@d" selected="@(f.Department == d)">@d</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="availability" class="form-select" aria-label="Availability">
+                        <option value="">Any free time</option>
+                        @foreach (var slot in SkillOptions.TimeSlots)
+                        {
+                            <option value="@slot" selected="@(f.Availability == slot)">Free: @slot</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <select name="listingType" class="form-select" aria-label="Listing type">
+                        <option value="">Teach and learn</option>
+                        <option value="Teach" selected="@(f.ListingType == "Teach")">Offering to teach</option>
+                        <option value="Learn" selected="@(f.ListingType == "Learn")">Wants to learn</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <div id="skillList" aria-live="polite">
+            <partial name="_SkillList" model="Model.Skills" />
+        </div>
+    </div>
+</section>

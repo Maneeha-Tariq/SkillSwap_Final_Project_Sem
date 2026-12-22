@@ -1,0 +1,50 @@
+@model List<SkillCard>
+@{
+    ViewData["Title"] = "My Learning Plan";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">SAVED TO YOUR ACCOUNT</span>
+            <h2>My <span>Learning Plan</span></h2>
+            <p>Skills you have saved. They stay here until you remove them.</p>
+        </div>
+        @if (Model.Count > 0)
+        {
+            <div class="row g-3">
+                @foreach (var card in Model)
+                {
+                    var skill = card.Skill;
+                    <div class="col-md-6 col-lg-4">
+                        <div class="my-skill-card h-100">
+                            <span class="my-skill-category align-self-start">@skill.Category · @skill.Level</span>
+                            <h5 class="mt-3">@skill.Title</h5>
+                            <p class="clamp-3">@skill.Description</p>
+                            <small class="text-muted mb-3">@card.Student?.FullName</small>
+                            <div class="d-flex flex-wrap gap-2 mt-auto">
+                                @if (!card.IsOwner && skill.ListingType == SkillOptions.Teach)
+                                {
+                                    <a asp-controller="Requests" asp-action="Create" asp-route-skillId="@skill.SkillId" class="btn btn-sm btn-main">Request Exchange</a>
+                                }
+                                <a asp-action="Details" asp-route-id="@skill.SkillId" class="btn btn-sm btn-outline-primary">View details</a>
+                                <form asp-action="RemoveFromLearningPlan" method="post">
+                                    <input type="hidden" name="skillId" value="@skill.SkillId" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-skills">
+                <h5>Your learning plan is empty.</h5>
+                <p>Open Explore Skills and click "Add to Learning Plan" on any skill.</p>
+                <a asp-action="Index" class="btn btn-main">Explore Skills</a>
+            </div>
+        }
+    </div>
+</section>

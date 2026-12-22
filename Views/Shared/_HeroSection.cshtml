@@ -1,0 +1,32 @@
+
+<section class="hero-section" id="home">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <div class="hero-tag">✨ Student Skill Exchange Platform</div>
+                <h1>Share Your Skills,<br><span>Learn Something New</span></h1>
+                <p class="hero-copy">Connect with fellow students, share what you know, and master new skills through peer-to-peer collaboration without spending a dime.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="/Skill" class="btn btn-main">Explore Skills</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Skill" asp-action="Create" class="btn btn-outline-main">Offer a Skill</a>
+                    }
+                    else
+                    {
+                        <a href="/Identity/Account/Register" class="btn btn-outline-main">Join Now</a>
+                    }
+                </div>
+                @await Component.InvokeAsync("SiteStats")
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-photo-wrap">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Students learning together" class="hero-photo">
+                    <img class="hero-mini" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="Books and notes">
+                    <div class="photo-badge">✨ Give a skill. Get inspired.</div>
+                    <div class="photo-caption"><span class="caption-icon">⊕</span><div><strong>Learn it together</strong><small>One conversation can open a new door.</small></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

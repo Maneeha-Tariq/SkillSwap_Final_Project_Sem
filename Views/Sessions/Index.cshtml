@@ -1,0 +1,18 @@
+@model SessionsViewModel
+@{
+    ViewData["Title"] = "My Sessions";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container request-list">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">SESSIONS</span>
+            <h2>My <span>Sessions</span></h2>
+            <p>Plan, confirm and track your skill-swap sessions, then rate them.</p>
+        </div>
+
+        <div data-live-url="@Url.Action("Lists")">
+            <partial name="_SessionLists" model="Model" />
+        </div>
+    </div>
+</section>

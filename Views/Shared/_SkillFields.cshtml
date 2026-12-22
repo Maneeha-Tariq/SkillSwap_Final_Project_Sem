@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model SkillFormModel
+<div class="mb-3">
+    <label class="form-label d-block">Listing Type</label>
+    <div class="btn-group w-100" role="group">
+        <input type="radio" class="btn-check" name="ListingType" id="typeTeach" value="Teach" checked="@(Model.ListingType == SkillOptions.Teach)">
+        <label class="btn btn-outline-main" for="typeTeach">I can Teach</label>
+        <input type="radio" class="btn-check" name="ListingType" id="typeLearn" value="Learn" checked="@(Model.ListingType == SkillOptions.Learn)">
+        <label class="btn btn-outline-main" for="typeLearn">I want to Learn</label>
+    </div>
+    <span asp-validation-for="ListingType" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" placeholder="e.g. Intermediate Python" />
+    <span asp-validation-for="Title" class="text-danger small"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-sm-7">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" class="form-select" asp-items="@(new SelectList(SkillOptions.Categories))">
+            <option value="">Select category</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-5">
+        <label asp-for="Level" class="form-label"></label>
+        <select asp-for="Level" class="form-select" asp-items="@(new SelectList(SkillOptions.Levels))"></select>
+        <span asp-validation-for="Level" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mb-4">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"
+              placeholder="Describe your level, topics covered, or preferred schedule..."></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>

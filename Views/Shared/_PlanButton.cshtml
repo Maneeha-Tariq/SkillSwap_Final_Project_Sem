@@ -1,0 +1,19 @@
+@model PlanButton
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <a class="btn btn-sm btn-outline-main w-100" asp-area="Identity" asp-page="/Account/Login"
+       asp-route-returnUrl="@Url.Action("Details", "Skill", new { area = "", id = Model.SkillId })">Log in to add to Learning Plan</a>
+}
+else if (Model.InPlan)
+{
+    <a class="btn btn-sm btn-outline-main w-100" asp-area="" asp-controller="Skill" asp-action="LearningPlan">In your Learning Plan ✓</a>
+}
+else
+{
+    <form asp-area="" asp-controller="Skill" asp-action="AddToLearningPlan" method="post">
+        <input type="hidden" name="skillId" value="@Model.SkillId" />
+        <button type="submit" class="btn btn-sm btn-main w-100">
+            <i class="bi bi-journal-plus me-1"></i>Add to Learning Plan
+        </button>
+    </form>
+}

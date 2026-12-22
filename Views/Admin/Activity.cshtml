@@ -1,0 +1,36 @@
+@using SkillSwap_Second_delieverable.Middleware
+@model IReadOnlyList<RequestLogEntry>
+@{
+    ViewData["Title"] = "Activity";
+}
+<section class="my-skills-page py-5 animated-page">
+    <partial name="_PageSlideshow" />
+    <div class="container">
+        <div class="my-skills-heading mb-4">
+            <span class="hero-tag">ADMINISTRATION</span>
+            <h2>Request <span>Activity</span></h2>
+            <p>The last 100 page requests recorded by the request-logging middleware.</p>
+        </div>
+        <partial name="_AdminNav" />
+
+        <div class="request-card table-responsive">
+            <table class="table align-middle mb-0 admin-table">
+                <thead><tr><th>Time (UTC)</th><th>Method</th><th>Path</th><th>Status</th><th>Time</th><th>User</th></tr></thead>
+                <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.TimeUtc.ToString("HH:mm:ss")</td>
+                        <td>@e.Method</td>
+                        <td>@e.Path</td>
+                        <td>@e.Status</td>
+                        <td>@e.Milliseconds ms</td>
+                        <td>@(e.User ?? "guest")</td>
+                    </tr>
+                }
+                @if (Model.Count == 0) { <tr><td colspan="6" class="text-muted">No requests recorded yet.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

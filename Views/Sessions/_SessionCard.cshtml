@@ -1,0 +1,99 @@
+@model SessionItem
+@{
+    var s = Model.Session;
+    var badge = s.Status switch
+    {
+        SessionStatus.Scheduled => "bg-success",
+        SessionStatus.Completed => "bg-primary",
+        SessionStatus.Cancelled => "bg-secondary",
+        _ => "bg-warning text-dark"
+    };
+}
+<div class="request-card session-card" data-session-id="@s.SessionId">
+    <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+        <div>
+            <strong>@s.Topic</strong>
+            <div class="small text-muted">
+                With
+                @if (Model.Other != null)
+                {
+                    <a asp-controller="Students" asp-action="Details" asp-route-id="@Model.Other.Id">@Model.Other.FullName</a>
+                }
+                else { <span>a student</span> }
+            </div>
+        </div>
+        <span class="badge @badge">@s.Status</span>
+    </div>
+
+    <p class="mt-2 mb-1">
+        <i class="bi bi-calendar-event me-1"></i>
+        <time data-local datetime="@s.ScheduledAt.ToString("yyyy-MM-ddTHH:mm:ss")Z">@s.ScheduledAt.ToString("dd MMM yyyy, HH:mm") UTC</time>
+        · @s.DurationMinutes min
+    </p>
+
+    @if (!string.IsNullOrEmpty(s.MeetingLink) && s.Status != SessionStatus.Cancelled)
+    {
+        <p class="mb-1"><i class="bi bi-camera-video me-1"></i><a href="@s.MeetingLink" target="_blank" rel="noopener noreferrer">Join meeting</a></p>
+    }
+    @if (Model.ContactEmail != null)
+    {
+        <p class="mb-1"><i class="bi bi-envelope me-1"></i><a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></p>
+    }
+    @if (s.Status == SessionStatus.Proposed)
+    {
+        <p class="small text-muted mb-1">@(Model.ProposedByMe ? "Waiting for the other student to confirm." : "The other student proposed this time. Please confirm or cancel.")</p>
+    }
+
+    <div class="d-flex gap-2 flex-wrap mt-2">
+        @if (Model.CanCall)
+        {
+            <a asp-action="Call" asp-route-id="@s.SessionId" class="btn btn-sm btn-success"><i class="bi bi-camera-video me-1"></i>Join call</a>
+        }
+        @if (Model.CanConfirm)
+        {
+            <form asp-action="Confirm" asp-route-id="@s.SessionId" method="post">
+                <button class="btn btn-sm btn-main" type="submit">Confirm</button>
+            </form>
+        }
+        @if (Model.CanComplete)
+        {
+            <form asp-action="Complete" asp-route-id="@s.SessionId" method="post">
+                <button class="btn btn-sm btn-main" type="submit">Mark as completed</button>
+            </form>
+        }
+        @if (Model.CanCancel)
+        {
+            <form asp-action="Cancel" asp-route-id="@s.SessionId" method="post" data-confirm="Cancel this session?">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+            </form>
+        }
+    </div>
+
+    @if (s.Status == SessionStatus.Completed)
+    {
+        if (Model.MyRating != null)
+        {
+            <p class="mt-2 mb-0 small">
+                <span class="stars" aria-label="@Model.MyRating.Stars out of 5">@string.Concat(Enumerable.Repeat("★", Model.MyRating.Stars))@string.Concat(Enumerable.Repeat("☆", 5 - Model.MyRating.Stars))</span>
+                Your rating@(string.IsNullOrWhiteSpace(Model.MyRating.Comment) ? "" : ": " + Model.MyRating.Comment)
+            </p>
+        }
+        else if (Model.CanRate)
+        {
+            <form asp-action="Rate" asp-route-id="@s.SessionId" method="post" class="rate-form mt-3">
+                <label class="form-label fw-bold mb-1">Rate this session</label>
+                <div class="d-flex gap-2 flex-wrap align-items-start">
+                    <select name="stars" class="form-select form-select-sm w-auto" aria-label="Stars">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Okay</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Bad</option>
+                    </select>
+                    <input name="comment" class="form-control form-control-sm flex-grow-1" maxlength="500" placeholder="Short feedback (optional)" />
+                    <button class="btn btn-sm btn-main" type="submit">Submit rating</button>
+                </div>
+            </form>
+        }
+    }
+</div>

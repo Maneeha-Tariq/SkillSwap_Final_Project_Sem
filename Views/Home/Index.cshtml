@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Home";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
+
+@if (signedIn)
+{
+    @await Component.InvokeAsync("WelcomeStrip")
+}
+
+<partial name="_HeroSection" />
+<partial name="_SearchSection" />
+<partial name="_SectionPad" />
+<partial name="_HowItWorks" />
+<partial name="_Gallery" />
+@await Component.InvokeAsync("FeaturedStudents")
+
+@if (signedIn)
+{
+    <partial name="_PostSkillModel" />
+}

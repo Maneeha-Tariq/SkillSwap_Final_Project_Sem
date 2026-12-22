@@ -1,0 +1,37 @@
+@model SessionsViewModel
+
+<h4 class="list-title">Ready to schedule</h4>
+@foreach (var item in Model.ReadyToPlan)
+{
+    <div class="request-card d-flex justify-content-between align-items-center gap-2 flex-wrap">
+        <div>
+            <strong>@item.Request.SkillTitle</strong> <span class="text-muted">with @(item.OtherStudent?.FullName ?? "a student")</span>
+            <div class="small text-muted">Accepted exchange</div>
+        </div>
+        <a asp-action="Create" asp-route-requestId="@item.Request.RequestId" class="btn btn-sm btn-main">Plan a session</a>
+    </div>
+}
+@if (Model.ReadyToPlan.Count == 0)
+{
+    <p class="text-muted">No accepted exchanges yet. When a request is accepted you can plan a session here.</p>
+}
+
+<h4 class="list-title mt-4">Upcoming</h4>
+@foreach (var item in Model.Upcoming)
+{
+    <partial name="_SessionCard" model="item" />
+}
+@if (Model.Upcoming.Count == 0)
+{
+    <p class="text-muted">No upcoming sessions.</p>
+}
+
+<h4 class="list-title mt-4">Completed and cancelled</h4>
+@foreach (var item in Model.Past)
+{
+    <partial name="_SessionCard" model="item" />
+}
+@if (Model.Past.Count == 0)
+{
+    <p class="text-muted">Nothing here yet.</p>
+}
